@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; padding: 40px 20px; }
+        .container-main { background-color: white; padding: 50px; border-radius: 8px; max-width: 700px; text-align: center; }
+        h1 { color: #28a745; margin-bottom: 20px; }
+        .success-box { background-color: #f0f8f0; padding: 30px; border-left: 4px solid #28a745; margin: 30px 0; }
+        .success-message { color: #28a745; font-size: 18px; margin: 10px 0; }
+        .logout-btn { margin-top: 30px; }
+        .user-info { font-size: 1.2em; margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div>
+            <H1>Tree Mapper</H1>
+    <p>Find, Share, and learn about real tree</p>
+      </div>
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Welcome {{user.first_name }} {{user.last_name }}</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <a class="d-flex" href="{% url 'dashboard' %}">Dashboard</a>
+            </ul>
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <a class="d-flex" href="{% url 'logout' %}">Logout</a>
+            </ul>
+        </div>
+    </div>
+
+</nav>
+<div>
+    <h3>Mapped Trees</h3>
+    <a href="{% url 'create_tree'%}">Post a new tree to the map</a>
+    <table class="table table-striped table-hover table-bordered align-middle">
+        <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Species</th>
+            <th>View</th>
+            <th>Mapped By</th>
+            <th>zip code</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for tree in trees %}
+        <tr>
+            <td>{{tree.id}}</td>
+            <td>{{tree.species}}
+                {% if tree.added_by.id == user.id %}
+                             <a href="{% url 'edit_tree' tree_id=tree.id %}">Edit</a>|
+                <a href="{% url 'delete_tree' tree.id %}">Delete</a>
+                {% endif %}
+            </td>
+            <td><a href="{% url 'tree_info' tree.id %}" class="text-decoration-none">More</a></td>
+            <td>{{tree.added_by}}</td>
+            <td>
+                {%if tree.zip_code %}
+                <a href="{% url 'trees_by_zip_code' tree.zip_code %} ">{{tree.zip_code}}</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+<table>
+
+</table>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
