@@ -1,0 +1,52 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ===== Virtual environments =====
+venv/
+env/
+.venv/
+ENV/
+
+# ===== Django =====
+*.log
+db.sqlite3
+db.sqlite3-journal
+local_settings.py
+
+# Collected static & user uploads (generated on server)
+staticfiles/
+static_root/
+media/
+
+# ===== Environment variables / secrets =====
+.env
+.env.*
+*.pem
+*.key
+
+# ===== IDE / Editors =====
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ===== OS files =====
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# ===== Migrations cache (keep migrations themselves!) =====
+# Do NOT ignore the migrations folder — you need it on the server.
+
+# ===== Node (if project uses frontend build) =====
+node_modules/
+dist/
+build/
+
+# ===== Test / coverage =====
+.coverage
+htmlcov/
+.pytest_cache/
